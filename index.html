@@ -32,6 +32,18 @@
   </style>
 </head>
 <body>
+  <script>
+    window.addEventListener('message', function (e) {
+      if (!/^https:\/\/[a-z0-9-]+\.googleusercontent\.com$/.test(e.origin) || !e.data) return;
+      try {
+        if (e.data.ming === 'save') localStorage.setItem('ming_prefs', JSON.stringify(e.data.prefs));
+        if (e.data.ming === 'load') {
+          var prefs = JSON.parse(localStorage.getItem('ming_prefs') || '{}');
+          e.source.postMessage({ ming: 'prefs', prefs: prefs }, e.origin);
+        }
+      } catch (err) {}
+    });
+  </script>
   <iframe
     src="https://script.google.com/macros/s/AKfycbxbJcgYMDa207agwt08yhKdhpMijAIrI3eMjtABwE195l4D41a08NOt2_ffW5ADX7Vz5g/exec"
     allow="clipboard-write; fullscreen">
