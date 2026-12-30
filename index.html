@@ -8,8 +8,8 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="MING SALES" />
   <link rel="manifest" href="manifest.json" />
-  <link rel="icon" type="image/jpeg" href="logo.jpg" />
-  <link rel="apple-touch-icon" href="logo.jpg" />
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="apple-touch-icon" href="logo.png" />
   <title>MING SALES</title>
   <style>
     html, body {
@@ -32,9 +32,6 @@
   </style>
 </head>
 <body>
-  <div id="splash" style="position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#FFFFFF;z-index:0;">
-    <img src="logo.jpg" alt="MING SALES" style="width:160px;height:auto;object-fit:contain;" />
-  </div>
   <script>
     window.addEventListener('message', function (e) {
       if (!/^https:\/\/[a-z0-9-]+\.googleusercontent\.com$/.test(e.origin) || !e.data) return;
@@ -47,7 +44,11 @@
       } catch (err) {}
     });
   </script>
+  <div id="splash" style="position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#FFFFFF;z-index:0;">
+    <img src="logo.png" alt="MING SALES" style="width:160px;height:auto;object-fit:contain;" />
+  </div>
   <iframe
+    onload="var s=document.getElementById('splash');if(s)s.style.display='none';"
     src="https://script.google.com/macros/s/AKfycbxbJcgYMDa207agwt08yhKdhpMijAIrI3eMjtABwE195l4D41a08NOt2_ffW5ADX7Vz5g/exec"
     allow="clipboard-write; fullscreen">
   </iframe>
