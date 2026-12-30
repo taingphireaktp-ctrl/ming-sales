@@ -20,6 +20,20 @@
       overflow: hidden;
       background: #FFFFFF;
     }
+    #splash {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #FFFFFF;
+      z-index: 0;
+    }
+    #splash img {
+      width: 160px;
+      height: auto;
+      object-fit: contain;
+    }
     iframe {
       position: fixed;
       top: -8px;
@@ -28,24 +42,14 @@
       height: calc(100% + 8px);
       border: none;
       display: block;
+      z-index: 1;
+      background: transparent;
     }
   </style>
 </head>
 <body>
-  <script>
-    window.addEventListener('message', function (e) {
-      if (!/^https:\/\/[a-z0-9-]+\.googleusercontent\.com$/.test(e.origin) || !e.data) return;
-      try {
-        if (e.data.ming === 'save') localStorage.setItem('ming_prefs', JSON.stringify(e.data.prefs));
-        if (e.data.ming === 'load') {
-          var prefs = JSON.parse(localStorage.getItem('ming_prefs') || '{}');
-          e.source.postMessage({ ming: 'prefs', prefs: prefs }, e.origin);
-        }
-      } catch (err) {}
-    });
-  </script>
-  <div id="splash" style="position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#FFFFFF;z-index:0;">
-    <img src="logo.png" alt="MING SALES" style="width:160px;height:auto;object-fit:contain;" />
+  <div id="splash">
+    <img src="logo.png" alt="MING SALES" onerror="this.style.display='none'" />
   </div>
   <iframe
     onload="var s=document.getElementById('splash');if(s)s.style.display='none';"
